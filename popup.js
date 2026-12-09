@@ -1,0 +1,232 @@
+// Popup: volume and mute for the current tab, and for every other tab playing sound.
+// For testing it can be opened as a tab with ?tab=<id> (no active-tab lookup then).
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const key = (id) => "t" + id;
+  const listEl = $("list");
+  const tpl = $("rowTpl");
+
+  const param = new URLSearchParams(location.search).get("tab");
+  let curId = param ? Number(param) : null;
+  if (curId === null) {
+    const [t] = await chrome.tabs.query({ active: true, currentWindow: true });
+    curId = t ? t.id : -1;
+  }
+  const fileAccess = await chrome.extension.isAllowedFileSchemeAccess();
+
+  const vols = await chrome.storage.session.get(null);
+  const volOf = (id) => vols[key(id)] ?? 100;
+  const tabs = new Map(); // id -> chrome tab
+  const reachable = new Map(); // id -> { url, ok }
+  const shown = new Set(); // other tabs listed during this popup session
+  const rows = new Map(); // id -> controls
+
+  function hostOf(url) {
+    try {
+      const u = new URL(url);
+      if (u.protocol === "http:" || u.protocol === "https:") return u.hostname.replace(/^www\./, "");
+      if (u.protocol === "file:") return "file";
+      return u.protocol + "//" + u.hostname;
+    } catch (_) {
+      return "";
+    }
+  }
+  function nameOf(tab) {
+    const host = hostOf(tab.url || tab.pendingUrl || "");
+    const title = tab.title && tab.title !== tab.url ? tab.title : "";
+    return [host, title].filter(Boolean).join(" · ") || "Untitled";
+  }
+
+  // Why a tab can't be controlled, or null if it can.
+  function blockedReason(tab) {
+    let u;
+    try {
+      u = new URL(tab.url || tab.pendingUrl || "");
+    } catch (_) {
+      return "This page can't be controlled. Mute works.";
+    }
+    if (u.hostname === "chromewebstore.google.com" || (u.hostname === "chrome.google.com" && u.pathname.startsWith("/webstore"))) {
+      return "The Web Store can't be controlled. Mute works.";
+    }
+    if (u.protocol === "file:" && !fileAccess) {
+      return "Allow access to file URLs in Dial's details to control files. Mute works.";
+    }
+    if (!/^(https?|file):$/.test(u.protocol) && u.href !== "about:blank") {
+      return "Chrome pages can't be controlled. Mute works.";
+    }
+    const r = reachable.get(tab.id);
+    if (r && r.url === tab.url && !r.ok) {
+      if (/\.pdf($|[?#])/i.test(u.pathname + u.search)) return "The PDF viewer can't be controlled. Mute works.";
+      return "Reload this tab to control its volume. Mute works.";
+    }
+    return null;
+  }
+
+  // Ask the page's script if it's there (tabs opened before install, PDF viewer, etc.).
+  async function ping(tab) {
+    const r = reachable.get(tab.id);
+    if (r && r.url === tab.url) return;
+    let ok = false;
+    try {
+      ok = Boolean(await chrome.tabs.sendMessage(tab.id, { type: "dial-ping" }, { frameId: 0 }));
+    } catch (_) {}
+    reachable.set(tab.id, { url: tab.url, ok });
+  }
+
+  function setVol(id, vol) {
+    vols[key(id)] = vol;
+    chrome.storage.session.set({ [key(id)]: vol });
+    chrome.tabs.sendMessage(id, { type: "dial-vol", vol }).catch(() => {});
+  }
+  function setMuted(id, muted) {
+    const tab = tabs.get(id);
+    if (tab) tab.mutedInfo = { ...(tab.mutedInfo || {}), muted };
+    chrome.tabs.update(id, { muted }).catch(() => {});
+  }
+
+  function setFav(slot, url) {
+    if (slot.dataset.src === (url || "")) return;
+    slot.dataset.src = url || "";
+    slot.replaceChildren();
+    slot.style.background = "";
+    if (!url || !/^(https?|data):/.test(url)) return;
+    const img = new Image(16, 16);
+    img.alt = "";
+    img.onload = () => (slot.style.background = "transparent");
+    img.onerror = () => img.remove();
+    img.src = url;
+    slot.append(img);
+  }
+
+  // Wires a bar + mute + reset to a tab id; returns a paint function.
+  function controls(id, { bar, mute, reset, reason, name, fav, muteClass }) {
+    const input = bar.querySelector("input");
+    const vals = bar.querySelectorAll(".val");
+    let dragging = false;
+
+    function paint() {
+      const tab = tabs.get(id);
+      if (!tab) return;
+      const vol = volOf(id);
+      const muted = Boolean(tab.mutedInfo && tab.mutedInfo.muted);
+      const why = blockedReason(tab);
+      const grey = muted || Boolean(why);
+      bar.style.setProperty("--p", (muted ? 0 : why ? 100 : vol) + "%");
+      bar.style.setProperty("--fill", grey ? "#3a3d44" : "#4edeb7");
+      bar.style.setProperty("--ink", grey ? "#e8e8ea" : "#000000");
+      bar.classList.toggle("off", Boolean(why));
+      input.disabled = Boolean(why);
+      if (!dragging) input.value = String(vol);
+      const label = muted ? "Muted" : (why ? 100 : vol) + "%";
+      for (const v of vals) v.textContent = label;
+      mute.className = muteClass + (muted ? " on" : "");
+      mute.setAttribute("aria-pressed", String(muted));
+      mute.title = muted ? "Unmute" : "Mute";
+      reason.hidden = !why;
+      reason.textContent = why || "";
+      name.textContent = nameOf(tab);
+      if (bar.classList.contains("sm")) input.setAttribute("aria-label", "Volume of " + nameOf(tab));
+      setFav(fav, tab.favIconUrl);
+    }
+
+    input.addEventListener("pointerdown", () => (dragging = true));
+    window.addEventListener("pointerup", () => (dragging = false));
+    input.addEventListener("input", () => {
+      setVol(id, Number(input.value));
+      const tab = tabs.get(id);
+      if (tab && tab.mutedInfo && tab.mutedInfo.muted) setMuted(id, false);
+      paint();
+    });
+    mute.addEventListener("click", () => {
+      const tab = tabs.get(id);
+      if (!tab) return;
+      setMuted(id, !(tab.mutedInfo && tab.mutedInfo.muted));
+      paint();
+    });
+    reset.addEventListener("click", () => {
+      if (!blockedReason(tabs.get(id))) setVol(id, 100);
+      setMuted(id, false);
+      paint();
+    });
+    return paint;
+  }
+
+  function makeRow(id) {
+    const el = tpl.content.firstElementChild.cloneNode(true);
+    const link = el.querySelector(".tablink");
+    link.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const tab = tabs.get(id);
+      if (!tab) return;
+      await chrome.tabs.update(id, { active: true });
+      await chrome.windows.update(tab.windowId, { focused: true });
+      window.close();
+    });
+    const paint = controls(id, {
+      bar: el.querySelector(".bar"),
+      mute: el.querySelector(".mute"),
+      reset: el.querySelector(".reset"),
+      reason: el.querySelector(".reason"),
+      name: link.querySelector("span"),
+      fav: el.querySelector(".fav"),
+      muteClass: "ib mute",
+    });
+    return { el, paint };
+  }
+
+  const paintCur = controls(curId, {
+    bar: $("curBar"),
+    mute: $("curMute"),
+    reset: $("curReset"),
+    reason: $("curReason"),
+    name: $("curName"),
+    fav: $("curFav"),
+    muteClass: "btn sq",
+  });
+
+  async function refresh() {
+    const all = await chrome.tabs.query({});
+    tabs.clear();
+    for (const t of all) tabs.set(t.id, t);
+    const others = all.filter((t) => t.id !== curId && (t.audible || shown.has(t.id)));
+    await Promise.all([curId, ...others.map((t) => t.id)].filter((id) => tabs.has(id)).map((id) => ping(tabs.get(id))));
+
+    paintCur();
+
+    for (const [id, row] of rows) {
+      if (!others.some((t) => t.id === id)) {
+        row.el.remove();
+        rows.delete(id);
+        shown.delete(id);
+      }
+    }
+    others.forEach((t, i) => {
+      shown.add(t.id);
+      let row = rows.get(t.id);
+      if (!row) rows.set(t.id, (row = makeRow(t.id)));
+      if (listEl.children[i] !== row.el) listEl.insertBefore(row.el, listEl.children[i] || null);
+      row.paint();
+    });
+    $("empty").hidden = others.length > 0;
+  }
+
+  let timer = 0;
+  const soon = () => {
+    clearTimeout(timer);
+    timer = setTimeout(refresh, 50);
+  };
+  chrome.tabs.onUpdated.addListener((id, change) => {
+    if (change.status === "complete") {
+      reachable.delete(id);
+      soon();
+    }
+    if ("audible" in change || "mutedInfo" in change || "title" in change || "favIconUrl" in change || "url" in change) soon();
+  });
+  chrome.tabs.onRemoved.addListener(soon);
+  chrome.tabs.onReplaced.addListener(soon);
+
+  // No animation for the first paint.
+  document.body.classList.add("init");
+  await refresh();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove("init")));
+})();

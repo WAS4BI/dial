@@ -1,0 +1,16 @@
+# Dial privacy policy
+
+Last updated: 2026-12-09
+
+Dial does not collect, store, send or sell any personal data.
+
+- **No data leaves your browser.** Dial makes no network requests, has no account, no
+  analytics and no tracking.
+- **What it saves:** the volume you set for each open tab, in Chrome's session storage. It is
+  kept in memory only, removed when the tab closes, and gone when Chrome restarts.
+- **What it reads:** the title, address and icon of tabs that are playing sound, to show them
+  in the popup. Nothing is stored or sent.
+- **What it changes on pages:** a small script scales the page's audio. It does not read page
+  text, form data or your browsing history.
+
+Questions: open an issue on the project's GitHub page.

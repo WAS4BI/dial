@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Late Night Lo-fi · Focus Radio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23e5484d'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { font: 15px/1.5 "Segoe UI", system-ui, sans-serif; color: #f2efe9; background: #1c1712; display: flex; flex-direction: column; }
+  nav { display: flex; align-items: center; gap: 28px; padding: 18px 40px; border-bottom: 1px solid #ffffff14; }
+  nav b { font-size: 18px; letter-spacing: .02em; }
+  nav b span { color: #ff8a65; }
+  nav a { color: #cfc6b8; text-decoration: none; font-size: 14px; }
+  main { flex: 1; display: grid; grid-template-columns: 420px 1fr; gap: 48px; padding: 48px 40px; align-items: start; }
+  .cover { aspect-ratio: 1; border-radius: 18px; background: radial-gradient(circle at 30% 25%, #ffb36b, #e5484d 45%, #5b1f3a 80%); position: relative; overflow: hidden; box-shadow: 0 30px 60px #0008; }
+  .cover::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: repeating-radial-gradient(#111 0 3px, #1d1d1d 3px 6px); box-shadow: 0 0 0 10px #0003; }
+  .live { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: #1c1712; background: #ff8a65; border-radius: 4px; padding: 2px 8px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 14px 0 8px; }
+  .sub { color: #cfc6b8; font-size: 17px; margin: 0 0 28px; }
+  .player { display: flex; align-items: center; gap: 16px; background: #ffffff0d; border-radius: 14px; padding: 16px 18px; max-width: 560px; }
+  .play { width: 48px; height: 48px; border-radius: 50%; background: #f2efe9; display: grid; place-items: center; flex: none; }
+  .play::before { content: ""; width: 14px; height: 16px; border-left: 5px solid #1c1712; border-right: 5px solid #1c1712; box-sizing: border-box; }
+  .track { flex: 1; }
+  .track small { color: #a89f92; }
+  .prog { height: 4px; border-radius: 2px; background: #ffffff22; margin-top: 8px; }
+  .prog i { display: block; width: 38%; height: 100%; border-radius: 2px; background: #ff8a65; }
+  .vol { display: flex; align-items: center; gap: 8px; color: #a89f92; font-size: 13px; }
+  .vol .prog { width: 90px; margin: 0; }
+  .vol .prog i { width: 80%; background: #f2efe9; }
+  h2 { font-size: 15px; color: #a89f92; font-weight: 600; margin: 36px 0 10px; }
+  ol { margin: 0; padding: 0; list-style: none; max-width: 560px; }
+  li { display: flex; justify-content: space-between; padding: 10px 2px; border-bottom: 1px solid #ffffff10; color: #e3ddd3; }
+  li span { color: #a89f92; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<nav><b>focus<span>radio</span></b><a href="#">Stations</a><a href="#">Schedule</a><a href="#">Mixes</a></nav>
+<main>
+  <div class="cover"></div>
+  <div>
+    <span class="live">LIVE</span>
+    <h1>Late Night Lo-fi</h1>
+    <p class="sub">Slow beats for reading, writing and rainy evenings. 24/7.</p>
+    <div class="player">
+      <div class="play"></div>
+      <div class="track"><b>Paper Lanterns</b><br><small>Harbor Lights</small><div class="prog"><i></i></div></div>
+      <div class="vol">Vol <div class="prog"><i></i></div></div>
+    </div>
+    <h2>Up next</h2>
+    <ol>
+      <li>Window Seat<span>3:12</span></li>
+      <li>Tea at Midnight<span>2:47</span></li>
+      <li>Quiet Streets<span>3:30</span></li>
+      <li>Northern Bus<span>2:58</span></li>
+    </ol>
+  </div>
+</main>
+<audio src="/tone.wav" loop autoplay></audio>
+</body>
+</html>

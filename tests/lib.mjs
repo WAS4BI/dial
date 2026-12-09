@@ -1,0 +1,88 @@
+// Shared by the test scripts: a local page server and a silent Chromium with Dial loaded.
+import { chromium } from "playwright";
+import http from "node:http";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+export const here = path.dirname(fileURLToPath(import.meta.url));
+export const root = path.resolve(here, "..");
+
+// 440 Hz sine as 16-bit mono WAV.
+function toneWav(seconds = 4, rate = 44100, amp = 0.5) {
+  const n = seconds * rate;
+  const b = Buffer.alloc(44 + n * 2);
+  b.write("RIFF", 0); b.writeUInt32LE(36 + n * 2, 4); b.write("WAVE", 8);
+  b.write("fmt ", 12); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34);
+  b.write("data", 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(amp * 32767 * Math.sin((2 * Math.PI * 440 * i) / rate)), 44 + i * 2);
+  return b;
+}
+
+// Serves tests/pages plus /tone.wav. Returns the port.
+export async function startServer() {
+  const tone = toneWav();
+  const types = { ".html": "text/html", ".js": "text/javascript" };
+  const server = http.createServer((req, res) => {
+    const p = new URL(req.url, "http://x").pathname;
+    if (p === "/tone.wav") {
+      res.setHeader("content-type", "audio/wav");
+      return res.end(tone);
+    }
+    try {
+      const file = path.join(here, "pages", path.basename(p));
+      const body = readFileSync(file);
+      res.setHeader("content-type", types[path.extname(file)] || "application/octet-stream");
+      res.end(body);
+    } catch (_) {
+      res.statusCode = 404;
+      res.end();
+    }
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  return { server, port: server.address().port };
+}
+
+// Chromium with Dial loaded, silent: --disable-audio-output gives Chrome a fake output device,
+// so nothing reaches the speakers while tabs still count as audible and tab capture still works
+// (--mute-audio would silence both).
+export async function launch({ viewport = { width: 900, height: 600 }, args = [] } = {}) {
+  const profile = mkdtempSync(path.join(tmpdir(), "dial-test-"));
+  const ctx = await chromium.launchPersistentContext(profile, {
+    channel: "chromium",
+    headless: !process.env.HEADED,
+    viewport,
+    locale: "en-US",
+    ignoreDefaultArgs: ["--mute-audio"],
+    args: [
+      "--disable-audio-output",
+      "--lang=en-US",
+      `--disable-extensions-except=${root}`,
+      `--load-extension=${root}`,
+      "--autoplay-policy=no-user-gesture-required",
+      "--auto-accept-this-tab-capture",
+      ...args,
+    ],
+  });
+  let [sw] = ctx.serviceWorkers();
+  if (!sw) sw = await ctx.waitForEvent("serviceworker");
+  const extId = new URL(sw.url()).host;
+
+  // Windows only: stop at once if this browser ever opens a real audio output session.
+  async function assertSilent(when) {
+    if (process.platform !== "win32") return;
+    const s = execFileSync("powershell", [
+      "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", path.join(here, "audio-sessions.ps1"), "-Match", profile,
+    ]).toString().trim();
+    console.log(`  audio check (${when}): ${s}`);
+    if (!/audio sessions: \[\]/.test(s)) {
+      console.log("ABORT: the test browser opened a real audio output");
+      await ctx.close();
+      process.exit(2);
+    }
+  }
+  return { ctx, sw, extId, profile, assertSilent };
+}
