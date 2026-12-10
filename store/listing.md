@@ -38,16 +38,17 @@ Good to know: Peridot turns tabs down, it doesn't boost them past 100%. On Chrom
 
 Like Peridot? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
-## Screenshots (1280x800, in store/screenshots, made by tests/store-shots.mjs)
+## Screenshots (1280x800, in store/screenshots)
 
 1. The popup over a music site: the current tab at 72% and three other tabs playing sound.
 2. The list of other tabs playing sound, enlarged, with a caption.
 3. The current tab muted, enlarged, with a caption.
 
-## Promo art (made by tests/store-art.mjs)
+## Promo art
 
 - store/icon-store-128.png (store icon)
-- store/promo-small-440x280.jpg (small promo tile)
+- store/promo-small-440x280.png (small promo tile)
+- store/promo-marquee-1400x560.png (marquee promo tile)
 
 ## Package
 

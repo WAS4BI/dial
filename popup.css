@@ -41,15 +41,15 @@ img.fav { background: none; object-fit: contain; }
 
 /* bar slider (from the mockup) */
 @property --p { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
-@property --fill { syntax: '<color>'; inherits: true; initial-value: #4edeb7; }
+@property --fill { syntax: '<color>'; inherits: true; initial-value: #b7d832; }
 .bar { position: relative; display: block; transition: --p .28s cubic-bezier(.2,.8,.2,1), --fill .22s ease; }
 .bar:active { transition: --fill .22s ease; }
 .bar input[type=range] {
   -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 0;
-  border-radius: 8px; background: linear-gradient(to right, var(--fill) 0 var(--p), var(--rest, #1d4a3f) var(--p) 100%);
+  border-radius: 8px; background: linear-gradient(to right, var(--fill) 0 var(--p), var(--rest, #3b4714) var(--p) 100%);
   cursor: ew-resize;
 }
-.bar input[type=range]:focus-visible { outline: 2px solid #8b9cff; outline-offset: 2px; }
+.bar input[type=range]:focus-visible { outline: 2px solid #dcef7a; outline-offset: 2px; }
 .bar input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1px; height: 32px; border: 0; background: transparent; }
 .bar.sm input[type=range] { height: 22px; border-radius: 6px; }
 .bar.sm input[type=range]::-webkit-slider-thumb { height: 22px; }
@@ -88,10 +88,10 @@ img.fav { background: none; object-fit: contain; }
 .ib, .btn { transition: background-color .22s ease, color .22s ease, border-color .22s ease; }
 .ib svg, .btn svg { transition: transform .15s ease; }
 .ib:active svg, .btn:active svg { transform: scale(.85); }
-.btn:focus-visible, .ib:focus-visible, .tablink:focus-visible { outline: 2px solid #8b9cff; outline-offset: 1px; }
+.btn:focus-visible, .ib:focus-visible, .tablink:focus-visible { outline: 2px solid #dcef7a; outline-offset: 1px; }
 
 .tablink { color: #e8e8ea; text-decoration: none; transition: color .22s ease; }
-.tablink:hover { color: #8b9cff; }
+.tablink:hover { color: #dcef7a; }
 
 @media (prefers-reduced-motion: reduce) {
   .mq-host:hover .mq span, .mq-host.mq:hover span { animation: none; }

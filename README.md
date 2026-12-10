@@ -15,7 +15,7 @@ Plain JavaScript, Manifest V3, no build step.
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and pick this folder (the one with `manifest.json`).
-3. Pin Peridot from the puzzle-piece menu so the dial icon stays in the toolbar.
+3. Pin Peridot from the puzzle-piece menu so the gem icon stays in the toolbar.
 
 Pages that were already open before installing need a reload once.
 
@@ -73,9 +73,6 @@ cd tests
 npm install
 npx playwright install chromium
 node shots.mjs            # the checks, plus popup screenshots in test-shots/ (ignored by git)
-node store-shots.mjs      # Web Store screenshots in store/screenshots
-node store-art.mjs        # store icon and promo tile
-node make-icons.mjs       # PNG icons from icons/icon.svg
 node pack.mjs             # dist/peridot-<version>.zip for the Web Store
 ```
 

@@ -114,8 +114,8 @@
       const why = blockedReason(tab);
       const grey = muted || Boolean(why);
       bar.style.setProperty("--p", (muted ? 0 : why ? 100 : vol) + "%");
-      bar.style.setProperty("--fill", grey ? "#3a3d44" : "#4edeb7");
-      bar.style.setProperty("--ink", grey ? "#e8e8ea" : "#000000");
+      bar.style.setProperty("--fill", grey ? "#3a3d44" : "#b7d832");
+      bar.style.setProperty("--ink", grey ? "#e8e8ea" : "#161e06");
       bar.classList.toggle("off", Boolean(why));
       input.disabled = Boolean(why);
       if (!dragging) input.value = String(vol);
