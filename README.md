@@ -1,7 +1,11 @@
-# Dial
+# Peridot
 
 Volume for each Chrome tab. Turn one tab down, mute another, and see every tab that is
 playing sound in one place.
+
+Peridot used to be called Dial.
+
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/fdololcioabnicdkbnfpecplojebdjog).
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/K3B428Z3ZF)
 
@@ -11,7 +15,7 @@ Plain JavaScript, Manifest V3, no build step.
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and pick this folder (the one with `manifest.json`).
-3. Pin Dial from the puzzle-piece menu so the dial icon stays in the toolbar.
+3. Pin Peridot from the puzzle-piece menu so the dial icon stays in the toolbar.
 
 Pages that were already open before installing need a reload once.
 
@@ -27,8 +31,8 @@ A tab keeps its volume when you reload it or go to another page in it. Volumes a
 when the tab closes or Chrome restarts.
 
 Chrome's own pages (`chrome://`), the Web Store and the PDF viewer can't be turned down by
-extensions; Dial shows why and Mute still works there. Local files need "Allow access to file
-URLs" in Dial's details page.
+extensions; Peridot shows why and Mute still works there. Local files need "Allow access to file
+URLs" in Peridot's details page.
 
 ## How it works
 
@@ -44,9 +48,11 @@ URLs" in Dial's details page.
 
 - `tabs`: list the other tabs that are playing sound, with their titles and icons.
 - `storage`: remember each tab's volume while the tab is open (session storage, never on disk).
+- `favicon`: show each tab's site icon, read from Chrome's own cache so the popup doesn't contact
+  any site.
 - Content script on all sites: needed to change the volume of any page you visit.
 
-Dial doesn't collect, send or store any browsing data outside your own browser. See
+Peridot doesn't collect, send or store any browsing data outside your own browser. See
 [PRIVACY.md](PRIVACY.md).
 
 ## Testing
@@ -70,7 +76,7 @@ node shots.mjs            # the checks, plus popup screenshots in test-shots/ (i
 node store-shots.mjs      # Web Store screenshots in store/screenshots
 node store-art.mjs        # store icon and promo tile
 node make-icons.mjs       # PNG icons from icons/icon.svg
-node pack.mjs             # dist/dial-<version>.zip for the Web Store
+node pack.mjs             # dist/peridot-<version>.zip for the Web Store
 ```
 
 `HEADED=1 node shots.mjs` shows the browser.

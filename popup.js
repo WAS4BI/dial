@@ -49,7 +49,7 @@
       return "The Web Store can't be controlled. Mute works.";
     }
     if (u.protocol === "file:" && !fileAccess) {
-      return "Allow access to file URLs in Dial's details to control files. Mute works.";
+      return "Allow access to file URLs in Peridot's details to control files. Mute works.";
     }
     if (!/^(https?|file):$/.test(u.protocol) && u.href !== "about:blank") {
       return "Chrome pages can't be controlled. Mute works.";
@@ -84,17 +84,19 @@
     chrome.tabs.update(id, { muted }).catch(() => {});
   }
 
-  function setFav(slot, url) {
-    if (slot.dataset.src === (url || "")) return;
-    slot.dataset.src = url || "";
+  // Icons come from Chrome's own cache, so the popup never contacts a site. No icon: grey square.
+  function setFav(slot, tab) {
+    const k = tab.favIconUrl ? tab.url + " " + tab.favIconUrl : "";
+    if (slot.dataset.src === k) return;
+    slot.dataset.src = k;
     slot.replaceChildren();
     slot.style.background = "";
-    if (!url || !/^(https?|data):/.test(url)) return;
+    if (!k) return;
     const img = new Image(16, 16);
     img.alt = "";
     img.onload = () => (slot.style.background = "transparent");
     img.onerror = () => img.remove();
-    img.src = url;
+    img.src = chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent(tab.url)}&size=32`);
     slot.append(img);
   }
 
@@ -126,7 +128,7 @@
       reason.textContent = why || "";
       name.textContent = nameOf(tab);
       if (bar.classList.contains("sm")) input.setAttribute("aria-label", "Volume of " + nameOf(tab));
-      setFav(fav, tab.favIconUrl);
+      setFav(fav, tab);
     }
 
     input.addEventListener("pointerdown", () => (dragging = true));

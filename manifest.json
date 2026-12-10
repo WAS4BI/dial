@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Dial: Tab Volume",
-  "short_name": "Dial",
-  "version": "0.1.0",
-  "description": "Set the volume of each tab, mute it, and see every tab that is playing sound.",
-  "permissions": ["tabs", "storage"],
+  "name": "Peridot: Volume Control per Tab",
+  "short_name": "Peridot",
+  "version": "0.2.0",
+  "description": "Volume control for each Chrome tab. Turn one tab down, mute another, and see every tab playing sound.",
+  "permissions": ["tabs", "storage", "favicon"],
   "background": { "service_worker": "background.js" },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Dial",
+    "default_title": "Peridot",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

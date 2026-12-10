@@ -1,10 +1,10 @@
-# Dial privacy policy
+# Peridot privacy policy
 
 Last updated: 2026-12-09
 
-Dial does not collect, store, send or sell any personal data.
+Peridot does not collect, store, send or sell any personal data.
 
-- **No data leaves your browser.** Dial makes no network requests, has no account, no
+- **No data leaves your browser.** Peridot makes no network requests, has no account, no
   analytics and no tracking.
 - **What it saves:** the volume you set for each open tab, in Chrome's session storage. It is
   kept in memory only, removed when the tab closes, and gone when Chrome restarts.

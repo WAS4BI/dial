@@ -1,5 +1,5 @@
 // Chrome Web Store screenshots (1280x800) into ../store/screenshots, with Playwright's own
-// Chromium and Dial loaded unpacked (never your Chrome). Local pages only, silent (see lib.mjs).
+// Chromium and Peridot loaded unpacked (never your Chrome). Local pages only, silent (see lib.mjs).
 //   cd tests && node store-shots.mjs
 import path from "node:path";
 import { mkdirSync } from "node:fs";

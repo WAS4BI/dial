@@ -1,9 +1,9 @@
 # Chrome Web Store listing (draft)
 
-**Name:** Dial: Tab Volume
+**Name:** Peridot: Volume Control per Tab
 
 **Summary (132 chars max):**
-Set the volume of each tab, mute any tab in one click, and see every tab that is playing sound.
+Volume control for each Chrome tab. Turn one tab down, mute another, and see every tab playing sound.
 
 **Category:** Tools (alternative: Accessibility)
 
@@ -11,24 +11,32 @@ Set the volume of each tab, mute any tab in one click, and see every tab that is
 
 ## Description
 
-Dial gives every Chrome tab its own volume.
+Peridot gives every Chrome tab its own volume control. Turn down the loud one, mute the noisy one, and leave the rest alone.
 
-- A volume bar for the current tab, from 0 to 100%.
-- Mute any tab in one click. Unmute and its volume comes back.
-- Every other tab playing sound, across all windows, with its own bar and mute button.
-  Click a tab's name to jump to it.
-- The site's own volume slider keeps working: Dial scales the sound on top of it.
-- Works with audio and video players, sound inside embedded frames, and Web Audio (games and
-  web apps).
-- A tab keeps its volume when you reload it or browse to another page in it.
-- No "this tab is being shared" indicator: Dial doesn't capture your tabs.
+THE TAB YOU'RE ON
+- One wide bar, from 0 to 100%.
+- Mute in one click. Unmute and it comes back where it was.
+- Reset to 100% in one click.
 
-Chrome's own pages and the Web Store can't be turned down by extensions; Mute still works there.
+EVERY OTHER TAB PLAYING SOUND
+- See them all in one list, across all your windows.
+- Each one has its own bar and mute button. No need to switch tabs.
+- Click a tab's name to jump to it.
 
-Dial has no account, no tracking and no network requests. Volumes are kept in memory only and
-forgotten when a tab closes.
+IT STAYS OUT OF THE WAY
+- No "this tab is being shared" banner: Peridot doesn't capture your tabs.
+- The site's own volume slider keeps working.
+- A tab keeps its volume when you reload it or browse around in it.
+- Works with music and video players, sound inside embedded frames, and browser games.
 
-Like Dial? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
+PRIVATE
+- No account, no ads, no tracking, no network requests.
+- Nothing is saved to disk, and a tab's volume is forgotten when you close it.
+- Open source: https://github.com/WAS4BI/peridot
+
+Good to know: Peridot turns tabs down, it doesn't boost them past 100%. On Chrome's own pages and the Web Store, only mute works.
+
+Like Peridot? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
 ## Screenshots (1280x800, in store/screenshots, made by tests/store-shots.mjs)
 
@@ -43,11 +51,11 @@ Like Dial? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
 ## Package
 
-dist/dial-0.1.0.zip, made by `cd tests && node pack.mjs` (only the extension files).
+dist/peridot-0.2.0.zip, made by `cd tests && node pack.mjs` (only the extension files).
 
 ## Single purpose (for the review form)
 
-Dial lets the user set the volume of each browser tab and mute tabs, from one popup that lists
+Peridot lets the user set the volume of each browser tab and mute tabs, from one popup that lists
 the tabs playing sound.
 
 ## Privacy policy URL

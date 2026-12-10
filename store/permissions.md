@@ -9,6 +9,10 @@ is stored or sent.
 Keeps the volume the user set for each open tab in chrome.storage.session (memory only), so a
 tab keeps its volume across reloads. Entries are removed when the tab closes.
 
+**favicon**
+Shows each site's icon next to its tab in the popup. The icons are read from Chrome's own cache,
+so the popup doesn't contact any site. Nothing is stored or sent.
+
 **Host permissions / content scripts on all URLs (`<all_urls>`)**
 The volume has to be applied to whatever page the user plays sound on, including frames, from
 the moment the page starts. A script in the page scales its audio and video elements and Web

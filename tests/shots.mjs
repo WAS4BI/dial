@@ -1,4 +1,4 @@
-// End-to-end check with Playwright's own Chromium and Dial loaded unpacked.
+// End-to-end check with Playwright's own Chromium and Peridot loaded unpacked.
 // Local test pages only. Measures the tab's real audio output through a capture of the tab.
 //   cd tests && npm install && npx playwright install chromium && node shots.mjs
 // Set HEADED=1 to watch it. Popup screenshots go to ../test-shots.

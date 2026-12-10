@@ -1,4 +1,4 @@
-// Shared by the test scripts: a local page server and a silent Chromium with Dial loaded.
+// Shared by the test scripts: a local page server and a silent Chromium with Peridot loaded.
 import { chromium } from "playwright";
 import http from "node:http";
 import { mkdtempSync, readFileSync } from "node:fs";
@@ -46,11 +46,11 @@ export async function startServer() {
   return { server, port: server.address().port };
 }
 
-// Chromium with Dial loaded, silent: --disable-audio-output gives Chrome a fake output device,
+// Chromium with Peridot loaded, silent: --disable-audio-output gives Chrome a fake output device,
 // so nothing reaches the speakers while tabs still count as audible and tab capture still works
 // (--mute-audio would silence both).
 export async function launch({ viewport = { width: 900, height: 600 }, args = [] } = {}) {
-  const profile = mkdtempSync(path.join(tmpdir(), "dial-test-"));
+  const profile = mkdtempSync(path.join(tmpdir(), "peridot-test-"));
   const ctx = await chromium.launchPersistentContext(profile, {
     channel: "chromium",
     headless: !process.env.HEADED,

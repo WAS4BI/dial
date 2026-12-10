@@ -1,5 +1,5 @@
 {
-  "name": "dial-tests",
+  "name": "peridot-tests",
   "private": true,
   "type": "module",
   "scripts": { "shots": "node shots.mjs" },

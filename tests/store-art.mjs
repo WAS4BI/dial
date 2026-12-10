@@ -1,17 +1,18 @@
 // Chrome Web Store art into ../store: the 128 store icon (96 artwork + 16 transparent padding)
 // and the 440x280 small promo tile (JPEG, no alpha).
 //   cd tests && node store-art.mjs
-import { chromium } from "playwright";
+import { launch } from "./lib.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const svg = readFileSync(path.join(root, "icons", "icon.svg"), "utf8");
-const browser = await chromium.launch({ args: ["--mute-audio"] });
+const { ctx } = await launch({ args: ["--disable-gpu"] }); // silent test browser; GPU drawing leaves jagged SVG edges
 
 async function render(file, width, height, html, opts = {}) {
-  const page = await browser.newPage({ viewport: { width, height } });
+  const page = await ctx.newPage();
+  await page.setViewportSize({ width, height });
   await page.setContent(html);
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(root, "store", file), ...opts });
@@ -33,7 +34,7 @@ await render("promo-small-440x280.jpg", 440, 280, `<style>
   h1{margin:0;font-size:44px;font-weight:700;letter-spacing:-.5px}
   p{margin:6px 0 0;font-size:17px;line-height:1.35;color:#9a9ca3}
   .bar{margin-top:14px;height:12px;width:190px;border-radius:4px;background:linear-gradient(to right,#4edeb7 0 70%,#1d4a3f 70% 100%)}
-</style><div class="wrap">${svg}<div><h1>Dial</h1><p>Volume for each tab.<br>Mute any tab in one click.</p><div class="bar"></div></div></div>`,
+</style><div class="wrap">${svg}<div><h1>Peridot</h1><p>Volume control<br>for each tab.</p><div class="bar"></div></div></div>`,
   { type: "jpeg", quality: 95 });
 
-await browser.close();
+await ctx.close();

@@ -1,4 +1,4 @@
-// Builds dist/dial-<version>.zip with only the extension files, for the Web Store upload.
+// Builds dist/peridot-<version>.zip with only the extension files, for the Web Store upload.
 // Uses the system tar (bsdtar on Windows 10+ and macOS writes zip with -a).
 //   cd tests && node pack.mjs
 import { execFileSync } from "node:child_process";
@@ -11,7 +11,7 @@ const files = [
   "manifest.json", "background.js", "bridge.js", "page.js", "popup.html", "popup.css", "popup.js",
   "icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png",
 ];
-const out = path.join(root, "dist", `dial-${version}.zip`);
+const out = path.join(root, "dist", `peridot-${version}.zip`);
 mkdirSync(path.dirname(out), { recursive: true });
 rmSync(out, { force: true });
 const tar = process.platform === "win32" ? path.join(process.env.SystemRoot, "System32", "tar.exe") : "tar";

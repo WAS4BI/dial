@@ -1,4 +1,4 @@
-// Main world: scales the page's own audio by Dial's factor.
+// Main world: scales the page's own audio by Peridot's factor.
 // Media elements play at (page volume x factor) while the page keeps reading its own value.
 // Web Audio goes through a gain node inserted in front of each context's destination.
 (() => {
