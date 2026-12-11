@@ -64,6 +64,12 @@ async function pageVolume(page, kind) {
   return page.evaluate(() => window.pageVolume());
 }
 
+// Expected real output for a slider percent, in dB below 100%. Written out rather than computed
+// with page.js's formula, so changing the curve there (or going back to linear) fails.
+const EXPECT_DB = { 80: -4.85, 50: -15.05, 30: -26.14, 20: -34.95 };
+const db = (ratio) => Math.round(200 * Math.log10(ratio)) / 10;
+const onCurve = (pct, ratio) => Math.abs(db(ratio) - EXPECT_DB[pct]) < 1;
+
 const r2 = (x) => Math.round(x * 1000) / 1000;
 const fails = [];
 const check = (ok, msg) => {
@@ -91,6 +97,13 @@ for (const kind of KINDS) {
   await setVolume(popup, 30);
   const at30 = await level(page);
   const own30 = await pageVolume(page, kind);
+  const curve = {};
+  if (kind === "audio" || kind === "webaudio") {
+    for (const pct of [80, 50, 20]) {
+      await setVolume(popup, pct);
+      curve[pct] = (await level(page)) / full;
+    }
+  }
   await setVolume(popup, 100);
   const back = await level(page);
   await setVolume(popup, 30);
@@ -104,10 +117,13 @@ for (const kind of KINDS) {
   results.push(row);
   console.log("  ", JSON.stringify(row));
   check(full > 0.01, `${kind}: sound is captured at 100% (rms ${r2(full)})`);
-  check(Math.abs(at30 / full - 0.3) < 0.05, `${kind}: 30% scales the real output (ratio ${r2(at30 / full)})`);
+  check(onCurve(30, at30 / full), `${kind}: 30% scales the real output (${db(at30 / full)} dB, expected ${EXPECT_DB[30]})`);
+  for (const [pct, ratio] of Object.entries(curve)) {
+    check(onCurve(pct, ratio), `${kind}: slider curve at ${pct}% (${db(ratio)} dB, expected ${EXPECT_DB[pct]})`);
+  }
   check(Math.abs(own30 - expectOwn[kind]) < 1e-6, `${kind}: page still reads its own value ${own30}`);
   check(Math.abs(back / full - 1) < 0.05, `${kind}: 100% restores (ratio ${r2(back / full)})`);
-  check(Math.abs(reload30 / full - 0.3) < 0.05, `${kind}: reload keeps 30% (ratio ${r2(reload30 / full)})`);
+  check(onCurve(30, reload30 / full), `${kind}: reload keeps 30% (${db(reload30 / full)} dB)`);
   check(Math.abs(ownReload - expectOwn[kind]) < 1e-6, `${kind}: page reads its own value after reload ${ownReload}`);
   await popup.close();
   await page.close();

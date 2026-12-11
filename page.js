@@ -4,6 +4,10 @@
 (() => {
   const EV = "dial-3f8a1c-vol";
 
+  // Hearing is roughly logarithmic: slider percent used directly as gain would put nearly all the
+  // audible change below 20%. Raising it to this power spreads it out (50% = -15 dB, 20% = -35 dB).
+  const CURVE = 2.5;
+
   let factor = 1;
 
   // ---- media elements ----
@@ -127,5 +131,5 @@
       g.gain.setTargetAtTime(f, t, 0.015);
     }
   }
-  window.addEventListener(EV, (e) => setFactor(Number(e.detail) / 100));
+  window.addEventListener(EV, (e) => setFactor((Number(e.detail) / 100) ** CURVE));
 })();

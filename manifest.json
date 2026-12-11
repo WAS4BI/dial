@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Peridot: Volume Control per Tab",
   "short_name": "Peridot",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Volume control for each Chrome tab. Turn one tab down, mute another, and see every tab playing sound.",
   "permissions": ["tabs", "storage", "favicon"],
   "background": { "service_worker": "background.js" },
