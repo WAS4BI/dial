@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Peridot: タブごとの音量コントロール"
+  },
+  "extShortName": {
+    "message": "Peridot"
+  },
+  "extDescription": {
+    "message": "Chrome のタブごとに音量を調整。あるタブは小さく、別のタブはミュートにして、音が出ているタブをすべて確認できます。"
+  },
+  "actionTitle": {
+    "message": "Peridot"
+  },
+  "currentTab": {
+    "message": "現在のタブ"
+  },
+  "volumeThisTab": {
+    "message": "このタブの音量"
+  },
+  "volumeOf": {
+    "message": "$1 の音量"
+  },
+  "muteThisTab": {
+    "message": "このタブをミュート"
+  },
+  "mute": {
+    "message": "ミュート"
+  },
+  "unmute": {
+    "message": "ミュート解除"
+  },
+  "muted": {
+    "message": "ミュート中"
+  },
+  "percent": {
+    "message": "$1%"
+  },
+  "resetTo100": {
+    "message": "100% に戻す"
+  },
+  "otherTabs": {
+    "message": "音が出ているほかのタブ"
+  },
+  "noOtherTabs": {
+    "message": "音が出ているタブはほかにありません。"
+  },
+  "jumpHint": {
+    "message": "タブ名をクリックするとそのタブに移動します。"
+  },
+  "goToTab": {
+    "message": "このタブに移動"
+  },
+  "untitled": {
+    "message": "無題"
+  },
+  "reasonPage": {
+    "message": "このページは音量を調整できません。ミュートは使えます。"
+  },
+  "reasonStore": {
+    "message": "Chrome ウェブストアでは音量を調整できません。ミュートは使えます。"
+  },
+  "reasonFile": {
+    "message": "ファイルの音量を調整するには、Peridot の詳細で「ファイルの URL へのアクセスを許可する」をオンにしてください。ミュートは使えます。"
+  },
+  "reasonChrome": {
+    "message": "Chrome のページは音量を調整できません。ミュートは使えます。"
+  },
+  "reasonPdf": {
+    "message": "PDF ビューアでは音量を調整できません。ミュートは使えます。"
+  },
+  "reasonReload": {
+    "message": "音量を調整するには、このタブを再読み込みしてください。ミュートは使えます。"
+  }
+}

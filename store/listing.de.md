@@ -1,0 +1,37 @@
+# Chrome Web Store listing: Deutsch (de)
+
+Im Dashboard sind nur Name, Zusammenfassung und Beschreibung pro Sprache. Der Rest (Kategorie, Screenshots, Paket, Zweck, Datenschutzerklärung) steht in listing.md.
+
+**Name:** Peridot: Lautstärkeregler für jeden Tab
+
+**Summary (132 chars max):**
+Lautstärke für jeden Chrome-Tab einzeln. Einen Tab leiser stellen, einen anderen stummschalten und alle Tabs mit Ton sehen.
+
+## Description
+
+Peridot gibt jedem Chrome-Tab seinen eigenen Lautstärkeregler. Stellen Sie den lauten Tab leiser, schalten Sie den störenden stumm und lassen Sie den Rest, wie er ist.
+
+DER TAB, IN DEM SIE GERADE SIND
+- Ein breiter Regler, von 0 bis 100 %.
+- Mit einem Klick stummschalten. Stummschaltung aufheben, und die Lautstärke ist wieder da, wo sie war.
+- Mit einem Klick auf 100 % zurücksetzen.
+
+ALLE ANDEREN TABS MIT TON
+- Alle in einer Liste, aus allen Ihren Fenstern.
+- Jeder hat seinen eigenen Regler und eine Stummschalttaste. Kein Tab-Wechsel nötig.
+- Klicken Sie auf den Namen eines Tabs, um zu ihm zu wechseln.
+
+ES STÖRT NICHT
+- Kein Banner „Dieser Tab wird geteilt“: Peridot nimmt Ihre Tabs nicht auf.
+- Der eigene Lautstärkeregler der Website funktioniert weiter.
+- Ein Tab behält seine Lautstärke, wenn Sie ihn neu laden oder darin weitersurfen.
+- Funktioniert mit Musik- und Videoplayern, Ton in eingebetteten Frames und Browserspielen.
+
+PRIVAT
+- Kein Konto, keine Werbung, kein Tracking, keine Netzwerkanfragen.
+- Nichts wird auf der Festplatte gespeichert, und die Lautstärke eines Tabs wird vergessen, wenn Sie ihn schließen.
+- Open Source: https://github.com/WAS4BI/peridot
+
+Gut zu wissen: Peridot macht Tabs leiser, aber nicht lauter als 100 %. Auf Chrome-eigenen Seiten und im Chrome Web Store funktioniert nur das Stummschalten.
+
+Gefällt Ihnen Peridot? Spendieren Sie mir einen Kaffee: https://ko-fi.com/K3B428Z3ZF

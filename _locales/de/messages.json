@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Peridot: Lautstärkeregler für jeden Tab"
+  },
+  "extShortName": {
+    "message": "Peridot"
+  },
+  "extDescription": {
+    "message": "Lautstärke für jeden Chrome-Tab einzeln. Einen Tab leiser stellen, einen anderen stummschalten und alle Tabs mit Ton sehen."
+  },
+  "actionTitle": {
+    "message": "Peridot"
+  },
+  "currentTab": {
+    "message": "Aktueller Tab"
+  },
+  "volumeThisTab": {
+    "message": "Lautstärke dieses Tabs"
+  },
+  "volumeOf": {
+    "message": "Lautstärke von $1"
+  },
+  "muteThisTab": {
+    "message": "Diesen Tab stummschalten"
+  },
+  "mute": {
+    "message": "Stummschalten"
+  },
+  "unmute": {
+    "message": "Stummschaltung aufheben"
+  },
+  "muted": {
+    "message": "Stumm"
+  },
+  "percent": {
+    "message": "$1 %"
+  },
+  "resetTo100": {
+    "message": "Auf 100 % zurücksetzen"
+  },
+  "otherTabs": {
+    "message": "Andere Tabs mit Ton"
+  },
+  "noOtherTabs": {
+    "message": "Kein anderer Tab gibt gerade Ton wieder."
+  },
+  "jumpHint": {
+    "message": "Klicken Sie auf den Namen eines Tabs, um zu ihm zu wechseln."
+  },
+  "goToTab": {
+    "message": "Zu diesem Tab wechseln"
+  },
+  "untitled": {
+    "message": "Ohne Titel"
+  },
+  "reasonPage": {
+    "message": "Diese Seite lässt sich nicht steuern. Stummschalten funktioniert."
+  },
+  "reasonStore": {
+    "message": "Der Chrome Web Store lässt sich nicht steuern. Stummschalten funktioniert."
+  },
+  "reasonFile": {
+    "message": "Aktivieren Sie in den Details von Peridot „Zugriff auf Datei-URLs zulassen“, um Dateien zu steuern. Stummschalten funktioniert."
+  },
+  "reasonChrome": {
+    "message": "Chrome-Seiten lassen sich nicht steuern. Stummschalten funktioniert."
+  },
+  "reasonPdf": {
+    "message": "Der PDF-Viewer lässt sich nicht steuern. Stummschalten funktioniert."
+  },
+  "reasonReload": {
+    "message": "Laden Sie diesen Tab neu, um seine Lautstärke zu steuern. Stummschalten funktioniert."
+  }
+}

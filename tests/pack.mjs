@@ -10,6 +10,7 @@ const { version } = JSON.parse(readFileSync(path.join(root, "manifest.json"), "u
 const files = [
   "manifest.json", "background.js", "bridge.js", "page.js", "popup.html", "popup.css", "popup.js",
   "icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png",
+  "_locales",
 ];
 const out = path.join(root, "dist", `peridot-${version}.zip`);
 mkdirSync(path.dirname(out), { recursive: true });

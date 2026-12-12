@@ -52,7 +52,7 @@ Like Peridot? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
 ## Package
 
-dist/peridot-0.2.1.zip, made by `cd tests && node pack.mjs` (only the extension files).
+dist/peridot-0.2.2.zip, made by `cd tests && node pack.mjs` (only the extension files).
 
 ## Single purpose (for the review form)
 

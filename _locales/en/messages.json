@@ -1,0 +1,98 @@
+{
+  "extName": {
+    "message": "Peridot: Volume Control per Tab",
+    "description": "Store and extension name. Keep 'Peridot' as is."
+  },
+  "extShortName": {
+    "message": "Peridot",
+    "description": "Short name (max 12 chars). Brand, do not translate."
+  },
+  "extDescription": {
+    "message": "Volume control for each Chrome tab. Turn one tab down, mute another, and see every tab playing sound.",
+    "description": "Store summary and extension description (max 132 chars)."
+  },
+  "actionTitle": {
+    "message": "Peridot",
+    "description": "Toolbar button tooltip. Brand."
+  },
+  "currentTab": {
+    "message": "Current tab",
+    "description": "Heading above the current tab's controls."
+  },
+  "volumeThisTab": {
+    "message": "Volume of this tab",
+    "description": "Screen-reader label of the current tab's volume slider."
+  },
+  "volumeOf": {
+    "message": "Volume of $1",
+    "description": "Screen-reader label of another tab's slider. $1 = tab name."
+  },
+  "muteThisTab": {
+    "message": "Mute this tab",
+    "description": "Screen-reader label of a mute button."
+  },
+  "mute": {
+    "message": "Mute",
+    "description": "Tooltip of the mute button when the tab plays sound."
+  },
+  "unmute": {
+    "message": "Unmute",
+    "description": "Tooltip of the mute button when the tab is muted."
+  },
+  "muted": {
+    "message": "Muted",
+    "description": "Shown inside the volume bar when the tab is muted. Keep very short."
+  },
+  "percent": {
+    "message": "$1%",
+    "description": "Volume shown inside the bar. $1 = number 0-100."
+  },
+  "resetTo100": {
+    "message": "Reset to 100%",
+    "description": "Tooltip and label of the reset button."
+  },
+  "otherTabs": {
+    "message": "Other tabs playing sound",
+    "description": "Heading above the list of other tabs."
+  },
+  "noOtherTabs": {
+    "message": "No other tabs are playing sound.",
+    "description": "Shown when no other tab plays sound."
+  },
+  "jumpHint": {
+    "message": "Click a tab's name to jump to it.",
+    "description": "Small hint at the bottom of the popup."
+  },
+  "goToTab": {
+    "message": "Go to this tab",
+    "description": "Tooltip of a tab name in the list."
+  },
+  "untitled": {
+    "message": "Untitled",
+    "description": "Name for a tab with no title and no address."
+  },
+  "reasonPage": {
+    "message": "This page can't be controlled. Mute works.",
+    "description": "Under a disabled bar: a page that can't be controlled."
+  },
+  "reasonStore": {
+    "message": "The Web Store can't be controlled. Mute works.",
+    "description": "Under a disabled bar: the Chrome Web Store."
+  },
+  "reasonFile": {
+    "message": "Allow access to file URLs in Peridot's details to control files. Mute works.",
+    "description": "Under a disabled bar: a file:// page without file access. Use Chrome's own label for the setting and the Details button."
+  },
+  "reasonChrome": {
+    "message": "Chrome pages can't be controlled. Mute works.",
+    "description": "Under a disabled bar: chrome:// pages."
+  },
+  "reasonPdf": {
+    "message": "The PDF viewer can't be controlled. Mute works.",
+    "description": "Under a disabled bar: Chrome's PDF viewer."
+  },
+  "reasonReload": {
+    "message": "Reload this tab to control its volume. Mute works.",
+    "description": "Under a disabled bar: a tab opened before Peridot was installed."
+  }
+}

@@ -6,6 +6,18 @@
   const listEl = $("list");
   const tpl = $("rowTpl");
 
+  // Strings come from _locales via chrome.i18n; the English in popup.html is only a fallback.
+  const t = (k, ...subs) => chrome.i18n.getMessage(k, subs.map(String));
+  function localize(root) {
+    for (const el of root.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+    for (const attr of ["title", "aria-label"]) {
+      for (const el of root.querySelectorAll(`[data-i18n-${attr}]`)) el.setAttribute(attr, t(el.getAttribute(`data-i18n-${attr}`)));
+    }
+  }
+  document.documentElement.lang = chrome.i18n.getUILanguage();
+  localize(document);
+  localize(tpl.content);
+
   const param = new URLSearchParams(location.search).get("tab");
   let curId = param ? Number(param) : null;
   if (curId === null) {
@@ -34,7 +46,7 @@
   function nameOf(tab) {
     const host = hostOf(tab.url || tab.pendingUrl || "");
     const title = tab.title && tab.title !== tab.url ? tab.title : "";
-    return [host, title].filter(Boolean).join(" · ") || "Untitled";
+    return [host, title].filter(Boolean).join(" · ") || t("untitled");
   }
 
   // Why a tab can't be controlled, or null if it can.
@@ -43,21 +55,21 @@
     try {
       u = new URL(tab.url || tab.pendingUrl || "");
     } catch (_) {
-      return "This page can't be controlled. Mute works.";
+      return t("reasonPage");
     }
     if (u.hostname === "chromewebstore.google.com" || (u.hostname === "chrome.google.com" && u.pathname.startsWith("/webstore"))) {
-      return "The Web Store can't be controlled. Mute works.";
+      return t("reasonStore");
     }
     if (u.protocol === "file:" && !fileAccess) {
-      return "Allow access to file URLs in Peridot's details to control files. Mute works.";
+      return t("reasonFile");
     }
     if (!/^(https?|file):$/.test(u.protocol) && u.href !== "about:blank") {
-      return "Chrome pages can't be controlled. Mute works.";
+      return t("reasonChrome");
     }
     const r = reachable.get(tab.id);
     if (r && r.url === tab.url && !r.ok) {
-      if (/\.pdf($|[?#])/i.test(u.pathname + u.search)) return "The PDF viewer can't be controlled. Mute works.";
-      return "Reload this tab to control its volume. Mute works.";
+      if (/\.pdf($|[?#])/i.test(u.pathname + u.search)) return t("reasonPdf");
+      return t("reasonReload");
     }
     return null;
   }
@@ -119,15 +131,15 @@
       bar.classList.toggle("off", Boolean(why));
       input.disabled = Boolean(why);
       if (!dragging) input.value = String(vol);
-      const label = muted ? "Muted" : (why ? 100 : vol) + "%";
+      const label = muted ? t("muted") : t("percent", why ? 100 : vol);
       for (const v of vals) v.textContent = label;
       mute.className = muteClass + (muted ? " on" : "");
       mute.setAttribute("aria-pressed", String(muted));
-      mute.title = muted ? "Unmute" : "Mute";
+      mute.title = muted ? t("unmute") : t("mute");
       reason.hidden = !why;
       reason.textContent = why || "";
       name.textContent = nameOf(tab);
-      if (bar.classList.contains("sm")) input.setAttribute("aria-label", "Volume of " + nameOf(tab));
+      if (bar.classList.contains("sm")) input.setAttribute("aria-label", t("volumeOf", nameOf(tab)));
       setFav(fav, tab);
     }
 

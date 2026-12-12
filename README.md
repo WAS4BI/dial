@@ -73,6 +73,7 @@ cd tests
 npm install
 npx playwright install chromium
 node shots.mjs            # the checks, plus popup screenshots in test-shots/ (ignored by git)
+node i18n.mjs             # every locale: keys, Web Store lengths, popup per language (test-shots/i18n-<code>.png)
 node pack.mjs             # dist/peridot-<version>.zip for the Web Store
 ```
 

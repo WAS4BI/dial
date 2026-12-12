@@ -49,17 +49,18 @@ export async function startServer() {
 // Chromium with Peridot loaded, silent: --disable-audio-output gives Chrome a fake output device,
 // so nothing reaches the speakers while tabs still count as audible and tab capture still works
 // (--mute-audio would silence both).
-export async function launch({ viewport = { width: 900, height: 600 }, args = [] } = {}) {
+// lang: Chrome UI language (also what chrome.i18n uses), e.g. "ja" or "pt-BR".
+export async function launch({ viewport = { width: 900, height: 600 }, args = [], lang = "en-US" } = {}) {
   const profile = mkdtempSync(path.join(tmpdir(), "peridot-test-"));
   const ctx = await chromium.launchPersistentContext(profile, {
     channel: "chromium",
     headless: !process.env.HEADED,
     viewport,
-    locale: "en-US",
+    locale: lang,
     ignoreDefaultArgs: ["--mute-audio"],
     args: [
       "--disable-audio-output",
-      "--lang=en-US",
+      `--lang=${lang}`,
       `--disable-extensions-except=${root}`,
       `--load-extension=${root}`,
       "--autoplay-policy=no-user-gesture-required",

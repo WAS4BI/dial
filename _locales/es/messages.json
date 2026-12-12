@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Peridot: control de volumen por pestaña"
+  },
+  "extShortName": {
+    "message": "Peridot"
+  },
+  "extDescription": {
+    "message": "Control de volumen para cada pestaña de Chrome. Baja una, silencia otra y mira todas las pestañas que reproducen sonido."
+  },
+  "actionTitle": {
+    "message": "Peridot"
+  },
+  "currentTab": {
+    "message": "Pestaña actual"
+  },
+  "volumeThisTab": {
+    "message": "Volumen de esta pestaña"
+  },
+  "volumeOf": {
+    "message": "Volumen de $1"
+  },
+  "muteThisTab": {
+    "message": "Silenciar esta pestaña"
+  },
+  "mute": {
+    "message": "Silenciar"
+  },
+  "unmute": {
+    "message": "Activar sonido"
+  },
+  "muted": {
+    "message": "Silenciada"
+  },
+  "percent": {
+    "message": "$1 %"
+  },
+  "resetTo100": {
+    "message": "Restablecer al 100 %"
+  },
+  "otherTabs": {
+    "message": "Otras pestañas con sonido"
+  },
+  "noOtherTabs": {
+    "message": "Ninguna otra pestaña está reproduciendo sonido."
+  },
+  "jumpHint": {
+    "message": "Haz clic en el nombre de una pestaña para ir a ella."
+  },
+  "goToTab": {
+    "message": "Ir a esta pestaña"
+  },
+  "untitled": {
+    "message": "Sin título"
+  },
+  "reasonPage": {
+    "message": "No se puede controlar esta página. Silenciar sí funciona."
+  },
+  "reasonStore": {
+    "message": "No se puede controlar la Chrome Web Store. Silenciar sí funciona."
+  },
+  "reasonFile": {
+    "message": "Activa «Permitir el acceso a las URL de archivo» en los detalles de Peridot para controlar archivos. Silenciar sí funciona."
+  },
+  "reasonChrome": {
+    "message": "No se pueden controlar las páginas de Chrome. Silenciar sí funciona."
+  },
+  "reasonPdf": {
+    "message": "No se puede controlar el visor de PDF. Silenciar sí funciona."
+  },
+  "reasonReload": {
+    "message": "Vuelve a cargar esta pestaña para controlar su volumen. Silenciar sí funciona."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Peridot：标签页音量控制，每个标签页单独调节"
+  },
+  "extShortName": {
+    "message": "Peridot"
+  },
+  "extDescription": {
+    "message": "为每个 Chrome 标签页单独调节音量。调低一个标签页，将另一个静音，并查看所有正在播放声音的标签页。"
+  },
+  "actionTitle": {
+    "message": "Peridot"
+  },
+  "currentTab": {
+    "message": "当前标签页"
+  },
+  "volumeThisTab": {
+    "message": "此标签页的音量"
+  },
+  "volumeOf": {
+    "message": "$1 的音量"
+  },
+  "muteThisTab": {
+    "message": "将此标签页静音"
+  },
+  "mute": {
+    "message": "静音"
+  },
+  "unmute": {
+    "message": "取消静音"
+  },
+  "muted": {
+    "message": "已静音"
+  },
+  "percent": {
+    "message": "$1%"
+  },
+  "resetTo100": {
+    "message": "重置为 100%"
+  },
+  "otherTabs": {
+    "message": "其他正在播放声音的标签页"
+  },
+  "noOtherTabs": {
+    "message": "没有其他标签页在播放声音。"
+  },
+  "jumpHint": {
+    "message": "点击标签页名称即可切换到该标签页。"
+  },
+  "goToTab": {
+    "message": "转到此标签页"
+  },
+  "untitled": {
+    "message": "无标题"
+  },
+  "reasonPage": {
+    "message": "无法调节此页面的音量，但可以静音。"
+  },
+  "reasonStore": {
+    "message": "无法调节 Chrome 网上应用店的音量，但可以静音。"
+  },
+  "reasonFile": {
+    "message": "如需调节文件的音量，请在 Peridot 的详情中开启“允许访问文件网址”。静音仍可使用。"
+  },
+  "reasonChrome": {
+    "message": "无法调节 Chrome 页面的音量，但可以静音。"
+  },
+  "reasonPdf": {
+    "message": "无法调节 PDF 查看器的音量，但可以静音。"
+  },
+  "reasonReload": {
+    "message": "请重新加载此标签页以调节音量。静音仍可使用。"
+  }
+}

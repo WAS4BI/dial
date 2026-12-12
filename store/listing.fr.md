@@ -1,0 +1,37 @@
+# Chrome Web Store listing: Français (fr)
+
+Seuls le nom, le résumé et la description sont par langue dans le tableau de bord. Le reste (catégorie, captures, paquet, objectif unique, règles de confidentialité) est dans listing.md.
+
+**Name:** Peridot : contrôle du volume par onglet
+
+**Summary (132 chars max):**
+Réglez le volume de chaque onglet Chrome. Baissez-en un, coupez le son d’un autre et affichez tous les onglets qui émettent du son.
+
+## Description
+
+Peridot donne à chaque onglet Chrome son propre réglage du volume. Baissez le son de celui qui est trop fort, coupez le son de celui qui dérange et laissez les autres tranquilles.
+
+L’ONGLET OÙ VOUS ÊTES
+- Une grande barre, de 0 à 100 %.
+- Coupez le son en un clic. Réactivez-le et le volume revient là où il était.
+- Rétablissez 100 % en un clic.
+
+TOUS LES AUTRES ONGLETS QUI ÉMETTENT DU SON
+- Retrouvez-les tous dans une liste, toutes fenêtres confondues.
+- Chacun a sa propre barre et son bouton pour couper le son. Inutile de changer d’onglet.
+- Cliquez sur le nom d’un onglet pour y accéder.
+
+IL SE FAIT OUBLIER
+- Pas de bandeau « cet onglet est partagé » : Peridot ne capture pas vos onglets.
+- Le réglage du volume du site continue de fonctionner.
+- Un onglet garde son volume quand vous l’actualisez ou naviguez dedans.
+- Fonctionne avec les lecteurs de musique et de vidéo, le son des cadres intégrés et les jeux dans le navigateur.
+
+CONFIDENTIALITÉ
+- Pas de compte, pas de publicité, pas de suivi, aucune requête réseau.
+- Rien n’est enregistré sur le disque, et le volume d’un onglet est oublié quand vous le fermez.
+- Open source : https://github.com/WAS4BI/peridot
+
+Bon à savoir : Peridot baisse le volume des onglets, il ne l’augmente pas au-delà de 100 %. Sur les pages de Chrome et sur le Chrome Web Store, seule la coupure du son fonctionne.
+
+Vous aimez Peridot ? Offrez-moi un café : https://ko-fi.com/K3B428Z3ZF

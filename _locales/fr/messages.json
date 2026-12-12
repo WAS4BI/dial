@@ -1,0 +1,74 @@
+{
+  "extName": {
+    "message": "Peridot : contrôle du volume par onglet"
+  },
+  "extShortName": {
+    "message": "Peridot"
+  },
+  "extDescription": {
+    "message": "Réglez le volume de chaque onglet Chrome. Baissez-en un, coupez le son d’un autre et affichez tous les onglets qui émettent du son."
+  },
+  "actionTitle": {
+    "message": "Peridot"
+  },
+  "currentTab": {
+    "message": "Onglet actuel"
+  },
+  "volumeThisTab": {
+    "message": "Volume de cet onglet"
+  },
+  "volumeOf": {
+    "message": "Volume de $1"
+  },
+  "muteThisTab": {
+    "message": "Couper le son de cet onglet"
+  },
+  "mute": {
+    "message": "Couper le son"
+  },
+  "unmute": {
+    "message": "Réactiver le son"
+  },
+  "muted": {
+    "message": "Son coupé"
+  },
+  "percent": {
+    "message": "$1 %"
+  },
+  "resetTo100": {
+    "message": "Rétablir à 100 %"
+  },
+  "otherTabs": {
+    "message": "Autres onglets qui émettent du son"
+  },
+  "noOtherTabs": {
+    "message": "Aucun autre onglet n’émet de son."
+  },
+  "jumpHint": {
+    "message": "Cliquez sur le nom d’un onglet pour y accéder."
+  },
+  "goToTab": {
+    "message": "Accéder à cet onglet"
+  },
+  "untitled": {
+    "message": "Sans titre"
+  },
+  "reasonPage": {
+    "message": "Impossible de contrôler cette page. Vous pouvez couper le son."
+  },
+  "reasonStore": {
+    "message": "Impossible de contrôler le Chrome Web Store. Vous pouvez couper le son."
+  },
+  "reasonFile": {
+    "message": "Activez « Autoriser l’accès aux URL de fichier » dans les détails de Peridot pour contrôler les fichiers. Vous pouvez couper le son."
+  },
+  "reasonChrome": {
+    "message": "Impossible de contrôler les pages Chrome. Vous pouvez couper le son."
+  },
+  "reasonPdf": {
+    "message": "Impossible de contrôler le lecteur PDF. Vous pouvez couper le son."
+  },
+  "reasonReload": {
+    "message": "Actualisez cet onglet pour régler son volume. Vous pouvez couper le son."
+  }
+}
